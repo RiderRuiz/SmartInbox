@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SmartInbox{% endblock %}
+
+{% block content %}
+<header class="dashboard-header">
+    <h1>Bandeja de Entrada Unificada</h1>
+    <p>Todos tus mensajes, clasificados y en un solo lugar.</p>
+</header>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Canal</th>
+                <th>Usuario</th>
+                <th>Mensaje</th>
+                <th>Categoría</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for message in messages %}
+            <tr>
+                <td>{{ message.canal }}</td>
+                <td>{{ message.usuario }}</td>
+                <td class="message-content">{{ message.mensaje }}</td>
+                <td>
+                    <span class="badge badge-{{ message.categoria.lower() }}">
+                        {{ message.categoria }}
+                    </span>
+                </td>
+                <td>{{ message.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="no-data">No hay mensajes todavía. ¡Envía uno a través del webhook!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Enviar Mensaje - SmartInbox{% endblock %}
+
+{% block content %}
+<header class="form-header">
+    <h1>Enviar un Mensaje Manual</h1>
+    <p>Usa este formulario para probar el sistema enviando un mensaje directamente.</p>
+</header>
+
+<div class="form-container">
+    <form action="/enviar-form" method="post">
+        <div class="form-group">
+            <label for="canal">Canal</label>
+            <input type="text" id="canal" name="canal" value="Formulario Web" required>
+        </div>
+        <div class="form-group">
+            <label for="usuario">Tu Nombre o Email</label>
+            <input type="text" id="usuario" name="usuario" required>
+        </div>
+        <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Enviar Mensaje</button>
+    </form>
+</div>
+{% endblock %}

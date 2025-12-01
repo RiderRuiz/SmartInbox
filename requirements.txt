@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+gunicorn
+jinja2
+sqlalchemy
+requests
+python-multipart
+python-dotenv
+pydantic

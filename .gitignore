@@ -1,0 +1,22 @@
+# Entorno virtual
+.venv
+venv/
+*.venv
+
+# Archivos de entorno
+.env
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Archivos de caché de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos de configuración de IDEs
+.vscode/
+.idea/
